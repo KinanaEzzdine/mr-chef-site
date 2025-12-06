@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mr Chef Menu</title>
+  <style>
+    :root{
+      --brand:#a58c4f; /* olive gold */
+      --brand-2:#b8a266;
+      --bg:#faf7f0;
+      --text:#2d2d2d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text);
+    }
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:linear-gradient(180deg, var(--brand), var(--brand-2));
+      color:#fff; padding:10px 16px; display:flex; align-items:center; gap:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,.15);
+    }
+    .logo{
+      width:56px; height:56px; border-radius:50%; object-fit:cover; border:3px solid #fff; background:#fff;
+    }
+    .brand-title{ font-size:24px; font-weight:800; letter-spacing:.5px; }
+    .spacer{flex:1}
+    .top-actions a{ color:#fff; text-decoration:none; font-weight:600; margin-left:14px; padding:8px 12px; border:2px solid rgba(255,255,255,.8); border-radius:999px }
+    .top-actions a:hover{ background:#fff; color:var(--brand) }
+
+    .menu-container{ max-width:980px; margin:24px auto; padding:0 16px 80px }
+
+    .section-title{
+      background:var(--brand-2); color:#fff; padding:12px; margin:28px 0 12px; font-size:26px; text-align:center; border-radius:8px;
+      text-shadow:0 1px 0 rgba(0,0,0,.2);
+    }
+
+    .card{ background:#fff; border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.06); overflow:hidden; }
+    .list{ padding:6px 12px }
+    .item{ display:grid; grid-template-columns: 1fr auto; gap:12px; align-items:center; padding:12px; border-bottom:1px solid #eee; font-size:18px }
+    .item:last-child{ border-bottom:none }
+    .name{ font-weight:600 }
+    .price{ color:var(--brand); font-weight:800 }
+
+    /* Floating WhatsApp */
+    .wa-fab{ position:fixed; right:16px; bottom:16px; background:#25D366; color:#fff; text-decoration:none; font-weight:800; border-radius:999px; padding:14px 16px; box-shadow:0 8px 24px rgba(0,0,0,.2) }
+
+    footer{ margin:40px 0 24px; text-align:center; color:#666 }
+    footer a{ color:var(--brand); font-weight:700; text-decoration:none }
+
+    /* Responsive */
+    @media (max-width:720px){
+      .brand-title{ font-size:20px }
+      .logo{ width:46px; height:46px }
+      .item{ font-size:16px; padding:10px }
+      .section-title{ font-size:22px }
+      .top-actions{ display:none }
+      .menu-container{ padding-bottom:100px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar with logo, title, quick actions -->
+  <div class="topbar">
+    <!-- Replace src with your logo file path (e.g., ./logo.png). A placeholder data URL is set to avoid a broken image if not provided. -->
+    <img class="logo" src="logo.png" alt="Mr Chef logo" style="object-fit: cover; border-radius: 50%;" /> 
+    <div class="brand-title">MR CHEF • Snacks</div>
+    <div class="spacer"></div>
+    <div class="top-actions">
+      <a href="tel:+96170356912">Call</a>
+      <a href="https://wa.me/96170356912?text=Hello%20Mr%20Chef%20%F0%9F%8D%97" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://maps.app.goo.gl/XH8nz7enZM8268Nj6" target="_blank" rel="noopener">Location</a>
+    </div>
+  </div>
+
+  <main class="menu-container">
+
+    <!-- Sandwiches Lebanese -->
+    <div class="section-title">Sandwiches لبناني</div>
+    <div class="card list">
+      <div class="item"><div class="name">Chicken Shawarma</div><div class="price">250,000</div></div>
+      <div class="item"><div class="name">Chicken Shawarma Extra</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Tawook</div><div class="price">300,000</div></div>
+      <div class="item"><div class="name">Tawook &amp; Cheese</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Sawda</div><div class="price">300,000</div></div>
+      <div class="item"><div class="name">Soujouk</div><div class="price">300,000</div></div>
+      <div class="item"><div class="name">Makanek</div><div class="price">300,000</div></div>
+      <div class="item"><div class="name">French Fries (Small)</div><div class="price">150,000</div></div>
+      <div class="item"><div class="name">French Fries (Large)</div><div class="price">200,000</div></div>
+    </div>
+
+    <!-- Sandwiches Foreign -->
+    <div class="section-title">Sandwiches أجنبي</div>
+    <div class="card list">
+      <div class="item"><div class="name">Steak</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Shrimp</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Fajita</div><div class="price">400,000</div></div>
+      <div class="item"><div class="name">Chicken Alfredo</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Chicken Sub</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Philadelphia</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Zinger</div><div class="price">300,000</div></div>
+      <div class="item"><div class="name">Crispy</div><div class="price">300,000</div></div>
+    </div>
+
+    <!-- Burgers -->
+    <div class="section-title">Burgers</div>
+    <div class="card list">
+      <div class="item"><div class="name">Lebanese Burger</div><div class="price">250,000</div></div>
+      <div class="item"><div class="name">Classic Burger</div><div class="price">300,000</div></div>
+      <div class="item"><div class="name">Chicken Cheese Burger</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Double Hamburger</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Double Chicken Burger</div><div class="price">450,000</div></div>
+    </div>
+
+    <!-- Plates -->
+    <div class="section-title">Plates</div>
+    <div class="card list">
+      <div class="item"><div class="name">Tawook Plate</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Chicken Tawook Plate</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">French Fries Plate</div><div class="price">300,000</div></div>
+    </div>
+
+    <!-- Tortilla -->
+    <div class="section-title">Tortilla Menu</div>
+    <div class="card list">
+      <div class="item"><div class="name">Twister</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Cheesy Twister</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Naruto</div><div class="price">350,000</div></div>
+      <div class="item"><div class="name">Loufi</div><div class="price">400,000</div></div>
+      <div class="item"><div class="name">Zinger</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">Chicken Sub</div><div class="price">450,000</div></div>
+      <div class="item"><div class="name">MR. CHEF</div><div class="price">500,000</div></div>
+    </div>
+
+    <!-- Drinks -->
+    <div class="section-title">Drinks</div>
+    <div class="card list">
+      <div class="item"><div class="name">Water</div><div class="price">25,000</div></div>
+      <div class="item"><div class="name">Pepsi (Soft Drinks)</div><div class="price">70,000</div></div>
+      <div class="item"><div class="name">Laban Ayran</div><div class="price">50,000</div></div>
+      <div class="item"><div class="name">Juice</div><div class="price">50,000</div></div>
+    </div>
+
+    <footer>
+      <p>
+        <a href="https://wa.me/96170356912?text=Hello%20Mr%20Chef%20%F0%9F%8D%97" target="_blank" rel="noopener">WhatsApp: +961 70 356 912</a>
+        &nbsp;•&nbsp;
+        <a href="https://maps.app.goo.gl/XH8nz7enZM8268Nj6" target="_blank" rel="noopener">See us on Google Maps</a>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Floating WhatsApp FAB for mobile -->
+  <a class="wa-fab" href="https://wa.me/96170356912?text=Hello%20Mr%20Chef%20%F0%9F%8D%97" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+</body>
+</html>
